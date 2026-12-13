@@ -5,7 +5,7 @@ const portfolio = {
   email: "sartipir@gmail.com",
   location: "Toronto, Canada",
   bio: [
-    "I design tools for people building AI agents. I work with engineers to turn what we learn in interviews into prototypes.",
+    "I design tools for people building AI agents. I work with engineers to turn what we learn from users into products.",
     "I studied computer science at York University. Now I teach design thinking and mentor emerging designers.",
   ],
   projects: [
