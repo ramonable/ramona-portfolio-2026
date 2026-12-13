@@ -74,7 +74,7 @@ const portfolio = {
       title: "Assist Me",
       subtitle: "IBM · In-product help · Product Design",
       hoverLabel: "Watch the walkthrough",
-      alt: "The Assist Me panel suggests guided tours and articles for the current IBM Cloud Pak for Data workspace.",
+      alt: "An Assist Me tour points to the Assets tab in IBM Cloud Pak for Data and explains where to find data files and notebooks.",
       key: { number: "15+", label: "IBM products offer in-product guidance through Assist Me" },
       problem:
         "Finding help meant leaving a task and searching across documentation, tours and support pages. People had to work out which instructions applied to their screen.",

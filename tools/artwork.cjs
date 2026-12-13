@@ -8,7 +8,6 @@ const filePath = require("node:path");
 const dir = filePath.resolve(__dirname, "..");
 const portfolio = require("../work.js");
 const selected = new Set(process.argv.slice(2));
-const img = (src, style = "") => '<img src="assets/' + src + '" style="' + style + '">';
 const box = (x, y, w, h, css, inside = "") =>
   '<div style="position:absolute;left:' +
   x +
@@ -494,63 +493,12 @@ covers["orchestrate-debugger"] =
       "<b>Execution timeline</b>" + icon("M5 7h14M5 12h14M5 17h14"),
     ) + timeline,
   );
-const helpTile = (y, title, sub, d = chat) =>
-  box(
-    24,
-    y,
-    369,
-    99,
-    flex + "gap:18px;padding:15px 20px;background:#393939;font-size:22px;",
-    circle("#8a3ffc", d, 47) +
-      "<span>" +
-      title +
-      '<br><small style="font-size:17px;color:#ddd">' +
-      sub +
-      "</small></span>",
-  );
 
-// assist-me
-covers["assist-me"] =
-  tile(
-    82,
-    154,
-    892,
-    561,
-    "transform:perspective(1850px) rotateY(16deg) rotateZ(-4deg);overflow:hidden;",
-    img("assist-me.webp", "width:100%;display:block;"),
-  ) +
-  box(
-    667,
-    50,
-    420,
-    778,
-    "transform:perspective(1850px) rotateY(10deg) rotateZ(5deg);background:linear-gradient(142deg,#1d1e22,#121214);color:#fff;border-radius:16px;padding:29px 24px;font-size:22px;" +
-      float,
-    '<i style="font-size:30px">Find answers fast</i> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ×<p style="color:#c6c6c6;font-size:18px">View contextual resources and search for answers.</p>' +
-      box(
-        24,
-        158,
-        369,
-        52,
-        flex + "background:#353535;color:#bbb;padding-left:15px",
-        icon("M16 16l6 6M10 2a8 8 0 1 1 0 16 8 8 0 1 1 0-16", 21) + " &nbsp; Find information",
-      ) +
-      box(24, 239, 350, 40, "", "⌄ &nbsp; Guided tours (1)") +
-      helpTile(282, "Project overview", "Guided tour", arrow) +
-      box(24, 412, 370, 40, "", "⌄ &nbsp; Recommended articles (2)") +
-      helpTile(565, "Working with assets", "IBM Documentation") +
-      box(24, 703, 370, 42, "color:#78a9ff", "Additional support &nbsp; ↗"),
-  ) +
-  tile(
-    429,
-    425,
-    580,
-    141,
-    "transform:perspective(1800px) rotateY(12deg) rotateZ(4deg);background:linear-gradient(112deg,#6929c4,#8a3ffc);box-shadow:0 5px #491d8b,8px 25px 32px #13053658;color:white;padding:27px 34px;font-size:27px;gap:23px;" +
-      flex,
-    circle("#ffffff30", "M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h6") +
-      '<span>Adding assets to a project<br><small style="font-size:21px;color:#e8daff">IBM Documentation</small></span>',
-  );
+// The project tour is the site cover. The other versions can be rendered by name.
+const assistMe = require("./assist-me-covers.cjs")({ box, icon, arrow, float });
+covers["assist-me"] = assistMe["assist-me-tour"];
+if (selected.size) Object.assign(covers, assistMe);
+
 const bar = (y, x, w, c, label) =>
   box(
     0,
