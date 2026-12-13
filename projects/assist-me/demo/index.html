@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Assist Me contextual help panel in a sample data workspace.">
+  <title>Assist Me · Interactive demo</title>
+  <link rel="icon" href="../../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="panel.css">
+  <script src="content.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body class="demo-page">
+  <a class="demo-skip" href="#demo-workspace">Skip to workspace</a>
+
+  <header class="demo-header">
+    <nav class="demo-nav" aria-label="Workspace">
+      <button type="button" aria-label="Home" data-workspace-target="home" aria-current="page">☰</button>
+    </nav>
+    <a class="demo-brand demo-case-link" href="../index.html" title="Return to case study">IBM <strong>Cloud Pak for Data</strong></a>
+    <label class="demo-global-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Search in your workspaces" aria-label="Search in your workspaces" readonly>
+    </label>
+    <div class="demo-header-actions">
+      <span class="demo-upgrade">Upgrade</span>
+      <button class="demo-help" type="button" id="demo-help" aria-label="Assist Me" title="Assist Me" aria-controls="assist-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.75"/>
+          <path d="M9.5 9.3a2.5 2.5 0 1 1 5 0c0 2-2.5 2-2.5 4m0 2.3v.65" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <span class="demo-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v2m-6 6a6 6 0 0 1 12 0v4l2 2H4l2-2zm4 8a2 2 0 0 0 4 0" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="demo-account">Kevin Camelo’s Account <span aria-hidden="true">⌄</span></span>
+      <span class="demo-region">Dallas <span aria-hidden="true">⌄</span></span>
+      <span class="demo-avatar">KC</span>
+    </div>
+  </header>
+
+  <div class="demo-layout">
+    <main class="demo-workspace" id="demo-workspace" tabindex="-1">
+      <section class="demo-home demo-view" data-workspace-view="home" aria-labelledby="demo-home-title">
+        <header class="demo-welcome">
+          <div class="demo-hero-art" aria-hidden="true"></div>
+          <div class="demo-content-width demo-welcome-inner">
+            <h1 id="demo-home-title" tabindex="-1">Welcome, Kevin!</h1>
+            <div class="demo-welcome-links">
+              <button type="button" data-start-demo-tour data-tour-target="home-welcome">
+                <strong>Take a tutorial</strong><span>Step through implementing a Data fabric use case in a sample project.</span><span aria-hidden="true">→</span>
+              </button>
+              <button type="button" data-workspace-target="project">
+                <strong>Work with data</strong><span>Create a project for your team to prepare data, find insights, or build models.</span><span aria-hidden="true">→</span>
+              </button>
+              <a href="#demo-news"><strong>Learn what’s new</strong><span>Stay current with new features, enhancements, and other changes.</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </header>
+        <div class="demo-dashboard demo-content-width">
+          <div>
+            <section class="demo-quickstart" aria-labelledby="demo-start-title">
+              <h2 id="demo-start-title">Quick start</h2>
+              <ul>
+                <li><i aria-hidden="true"></i><span>Create data pipelines<small>with DataStage</small></span></li>
+                <li><i aria-hidden="true"></i><span>Build customer profiles<small>with IBM Match 360 with Watson</small></span></li>
+                <li><i aria-hidden="true"></i><span>Catalog and govern data<small>with Watson Knowledge Catalog</small></span></li>
+                <li><i aria-hidden="true"></i><span>Build and manage ML models<small>with Watson Studio</small></span></li>
+                <li><i aria-hidden="true"></i><span>Query data anywhere<small>with Watson Query</small></span></li>
+              </ul>
+            </section>
+            <section class="demo-news" id="demo-news">
+              <h2>What’s new</h2>
+              <p>Import assets from a project or space into an existing space (Watson Machine Learning)<small>Feb 09, 2023</small></p>
+              <p>Use more macros in DataStage<small>Feb 09, 2023</small></p>
+              <p>Use more macros in DataStage<small>Feb 02, 2023</small></p>
+            </section>
+          </div>
+          <div>
+            <section class="demo-tile" data-tour-target="home-projects">
+              <h2>Projects <span aria-hidden="true">+</span></h2>
+              <button class="demo-project-row" type="button" data-workspace-target="project" aria-label="Open project: Site search recommender">
+                <span>Site search recommender<small class="demo-avatar">KC</small></span><small>Dec 07, 2021<br>3:49 PM</small>
+              </button>
+            </section>
+            <section class="demo-tile"><h2>Deployments <span aria-hidden="true">+</span></h2>
+              <div class="demo-tile-copy"><p>ⓘ No deployment spaces</p><small>After you create spaces, you’ll see them here.</small><span class="demo-outlined">New deployment space　 +</span></div>
+            </section>
+          </div>
+          <div>
+            <section class="demo-tile"><h2>Catalogs <span aria-hidden="true">+</span></h2>
+              <div class="demo-tile-copy"><p>ⓘ No catalogs</p><small>Your catalogs show here after you create or join them. Click New catalog to get started.</small><span class="demo-outlined">New catalog　 +</span></div>
+            </section>
+            <section class="demo-tile"><h2>New in gallery</h2><div class="demo-gallery">
+              <small>SAMPLE PROJECT</small><h3>Orchestrate an AI pipeline</h3><p>Tutorial in this project: Orchestrate an AI pipeline to create a data pipeline to deliver concise, pre-processed, and up-to-date data to a task across three external data sources.</p>
+              <a href="https://dataplatform.cloud.ibm.com/gallery">Explore</a>
+            </div></section>
+          </div>
+          <section class="demo-tile">
+            <h2>Notifications</h2><div class="demo-tile-copy"><p>ⓘ No notifications</p><small>You will see your most recent notifications here.</small></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="demo-project demo-view" data-workspace-view="project" aria-labelledby="demo-project-title" hidden>
+        <div class="demo-project-inner demo-content-width">
+          <header class="demo-project-heading">
+            <button class="demo-text-action" type="button" data-workspace-target="home">Projects</button><span> / </span>
+            <h1 id="demo-project-title" tabindex="-1">Site search recommender</h1>
+          </header>
+
+          <div class="demo-project-tabs"><span>Overview</span><strong>Assets</strong><span>Jobs</span><span>Manage</span></div>
+          <section class="demo-assets" data-tour-target="project-assets" aria-labelledby="demo-assets-title">
+            <div class="demo-assets-header">
+              <h2 id="demo-assets-title">All assets</h2>
+              <p id="demo-asset-count" role="status">4 assets</p>
+            </div>
+            <div class="demo-asset-controls">
+              <label class="demo-asset-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="5.75"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/>
+                </svg>
+                <span class="demo-visually-hidden">Find assets</span>
+                <input id="demo-asset-search" type="search" placeholder="Find assets" autocomplete="off">
+              </label>
+              <div class="demo-asset-actions" aria-hidden="true"><span>Import assets</span><span>New asset　 +</span></div>
+              <nav class="demo-asset-type" aria-label="Filter by asset type">
+                <button type="button" data-asset-type="" aria-pressed="true">All assets</button>
+                <h3>Asset types</h3>
+                <button type="button" data-asset-type="Data file" aria-pressed="false">Data <span>2</span></button>
+                <button type="button" data-asset-type="Notebook" aria-pressed="false">Notebooks <span>2</span></button>
+              </nav>
+            </div>
+            <div class="demo-table-scroll" tabindex="0" role="region" aria-labelledby="demo-assets-title">
+              <table class="demo-asset-table">
+                <thead>
+                  <tr><th scope="col">Name</th><th scope="col">Last modified</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-type="Notebook"><th scope="row">ml;<small>Notebook</small></th><td>2 weeks ago<small>Modified by you</small></td></tr>
+                  <tr data-type="Notebook"><th scope="row">Site search recommender<small>Notebook from local system</small></th><td>1 year ago<small>Modified by Service</small></td></tr>
+                  <tr data-type="Data file"><th scope="row">terms-ht-small.csv<small>CSV</small></th><td>1 year ago<small>Modified by Service</small></td></tr>
+                  <tr data-type="Data file"><th scope="row">urls-ht-small.csv<small>CSV</small></th><td>1 year ago<small>Modified by Service</small></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="demo-no-assets" hidden>No assets match your filters.</p>
+            <div class="demo-asset-footer">Items per page:　20　⌄ <span>1 of 1 pages</span></div>
+          </section>
+          <aside class="demo-project-data" aria-label="Data in this project">
+            <h2>Data in this project</h2>
+            <p>Drop data files here or<br>browse for files to upload</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <aside id="assist-panel" aria-label="Assist Me" hidden></aside>
+  </div>
+</body>
+</html>
